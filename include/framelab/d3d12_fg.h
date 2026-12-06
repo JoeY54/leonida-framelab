@@ -38,8 +38,8 @@ typedef struct FrameLabD3D12FgConfig {
      * dimension or a dimension above `extent` returns FRAMELAB_INVALID_DIMENSIONS. A client built
      * against the v0.4.0 header passes that struct's size (104 bytes on x64) and is accepted
      * without this field being read. Any size other than a published layout's size or at least
-     * sizeof returns FRAMELAB_ABI_MISMATCH. A v0.4.0 library rejects the new sizes, so a different
-     * render extent needs this library. */
+     * sizeof returns FRAMELAB_ABI_MISMATCH. A v0.4.0 library uses the output extent for all
+     * inputs, so a different render extent needs this library. */
     FrameLabExtent render_extent;
     /* Appended after render_extent (ABI version unchanged). The color and generated images use
      * color_format: 0 or FRAMELAB_FORMAT_RGBA8_UNORM, FRAMELAB_FORMAT_BGRA8_UNORM or
@@ -47,7 +47,9 @@ typedef struct FrameLabD3D12FgConfig {
      * any other value, an unknown flag, or HDR10 without RGB10A2 returns FRAMELAB_INVALID_ARGUMENT.
      * A format the device cannot load, sample and store as a typed UAV returns FRAMELAB_UNSUPPORTED.
      * A client built against the header that ends at render_extent passes that struct's size
-     * (112 bytes on x64) and gets RGBA8 without these fields being read. */
+     * (112 bytes on x64) and gets RGBA8 without these fields being read. An older library does
+     * not read these fields and creates an RGBA8 SDR backend, so another format needs this
+     * library. */
     uint32_t color_format;
     uint32_t flags; /* FRAMELAB_D3D12_FG_* */
 } FrameLabD3D12FgConfig;

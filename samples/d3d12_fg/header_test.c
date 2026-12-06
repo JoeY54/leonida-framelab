@@ -44,14 +44,11 @@ int main(void)
     if (framelab_d3d12_fg_create(&config, &fg) != FRAMELAB_INVALID_ARGUMENT || fg)
         return 4;
     /* Shorter than v1, or between the published sizes: rejected. */
-    config.struct_size = v1 - 1;
-    if (framelab_d3d12_fg_create(&config, &fg) != FRAMELAB_ABI_MISMATCH || fg)
-        return 5;
-    for (size = v1 + 1; size < sizeof config; ++size) {
-        if (size == extent) continue;
+    for (size = 0; size < sizeof config; ++size) {
+        if (size == v1 || size == extent) continue;
         config.struct_size = size;
         if (framelab_d3d12_fg_create(&config, &fg) != FRAMELAB_ABI_MISMATCH || fg)
-            return 6;
+            return 5;
     }
-    return framelab_d3d12_fg_destroy(fg) == FRAMELAB_OK ? 0 : 7;
+    return framelab_d3d12_fg_destroy(fg) == FRAMELAB_OK ? 0 : 6;
 }

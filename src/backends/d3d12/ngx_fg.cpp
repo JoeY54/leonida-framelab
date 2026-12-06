@@ -145,7 +145,7 @@ FrameLabStatus FRAMELAB_CALL framelab_d3d12_fg_create(const FrameLabD3D12FgConfi
                   contract::roundUp(layout.colorFormat, layout.align) < layout.size,
                   "each appended group extends the previous layout");
     const size_t copied = contract::copiedBytes(layout, config->struct_size);
-    if (config->abi_version != FRAMELAB_ABI_VERSION || !copied) return FRAMELAB_ABI_MISMATCH;
+    if (!copied || config->abi_version != FRAMELAB_ABI_VERSION) return FRAMELAB_ABI_MISMATCH;
     FrameLabD3D12FgConfig c{};
     std::memcpy(&c, config, copied);
     if (!c.device || !c.queue || !c.completion_fence || !c.device_id || !c.queue_id ||
